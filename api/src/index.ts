@@ -5,7 +5,7 @@ import cors from "cors";
 config();
 const { API_PORT, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_DATABASE } =
   process.env;
-const PORT = API_PORT;
+const PORT = Number(API_PORT) || 3500;
 const app = express();
 app.use(cors());
 
