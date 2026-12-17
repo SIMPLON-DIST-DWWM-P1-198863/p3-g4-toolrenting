@@ -1,19 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
-
-type Article = {
-  id: number;
-  name: string;
-  prix_jour: number;
-};
+import type { Article } from "../types/Article";
 
 export default function HomePage() {
   const [articles, setArticles] = useState<Article[]>([]);
 
   useEffect(() => {
     async function fetchData() {
-      const rawData = await fetch("http://localhost:3500/article");
-      const data = await rawData.json();
+      const rawdata = await fetch("http://localhost:5193/articles");
+      const data = await rawdata.json();
       setArticles(data);
     }
     fetchData();
@@ -21,16 +15,10 @@ export default function HomePage() {
 
   return (
     <>
-      <h1>Catalogue de location d'outils</h1>
-
-      <p>61 outils dispinibles</p>
+      <h1>blog</h1>
       <ul>
         {articles.map((article) => {
-          return (
-            <li key={article.id}>
-              <Link to={`/blog/${article.id}`}>{article.name}</Link>
-            </li>
-          );
+          return <li key={article.id}></li>;
         })}
       </ul>
     </>
