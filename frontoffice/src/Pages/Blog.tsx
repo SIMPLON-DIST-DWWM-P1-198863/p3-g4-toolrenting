@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+export default function Blog() {
+  return <div>Blog</div>;
+=======
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
@@ -32,4 +36,5 @@ export default function Blog() {
       </ul>
     </>
   );
+>>>>>>> a7113c3f6c506153820053728d7287ec08c39adf
 }
