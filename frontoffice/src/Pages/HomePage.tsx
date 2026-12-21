@@ -12,7 +12,7 @@ export default function HomePage() {
 
   useEffect(() => {
     async function fetchData() {
-      const rawData = await fetch("http://localhost:3500/article");
+      const rawData = await fetch("http://localhost:3500/catalogue");
       const data = await rawData.json();
       setArticles(data);
     }

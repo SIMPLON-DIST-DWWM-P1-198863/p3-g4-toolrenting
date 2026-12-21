@@ -2,6 +2,7 @@ import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
+import { articlesRouter } from "./routes/articles.js";
 
 config();
 const { API_PORT, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_DATABASE } =
@@ -9,6 +10,9 @@ const { API_PORT, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_DATABASE } =
 const PORT = Number(API_PORT) || 3500;
 const app = express();
 app.use(cors());
+app.use(express.json());
+
+app.use("/blog", articlesRouter);
 
 const db = new Pool({
   host: DB_HOST,
@@ -18,12 +22,14 @@ const db = new Pool({
   database: DB_DATABASE,
 });
 
-app.get("/article", async (req, res) => {
-  const { rows } = await db.query("SELECT id, name, prix_jour FROM article;");
+app.get("/catalogue", async (req, res) => {
+  const { rows } = await db.query(
+    "SELECT id, name, prix_jour FROM article ORDER BY id;",
+  );
   res.json(rows);
 });
 
-app.get("/article/:id", async (req, res) => {
+app.get("/catalogue/:id", async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {
     return res.status(400).json({ error: "ID invalide" });
