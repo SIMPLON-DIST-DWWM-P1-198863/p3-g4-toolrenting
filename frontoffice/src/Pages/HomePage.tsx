@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
-import type { Article } from "../types/Article";
+import { Link, useNavigate } from "react-router";
+
+type Article = {
+  id: number;
+  name: string;
+  prix_jour: number;
+};
 
 export default function HomePage() {
   const [articles, setArticles] = useState<Article[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchData() {
@@ -15,10 +22,16 @@ export default function HomePage() {
 
   return (
     <>
-      <h1>blog</h1>
+      <h1>Catalogue de location d'outils</h1>
+
+      <p>61 outils dispinibles</p>
       <ul>
         {articles.map((article) => {
-          return <li key={article.id}></li>;
+          return (
+            <li key={article.id}>
+              <Link to={`/blog/${article.id}`}>{article.name}</Link>
+            </li>
+          );
         })}
       </ul>
     </>

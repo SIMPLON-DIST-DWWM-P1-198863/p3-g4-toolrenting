@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import Blog from "./Blog";
 
 type Article = {
   id: number;
@@ -43,5 +42,4 @@ export default function ArticlePage() {
       <p>Etat : {article.etat}</p>
     </article>
   );
-  <Blog />;
 }
