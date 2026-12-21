@@ -13,8 +13,8 @@ export default function HomePage() {
 
   useEffect(() => {
     async function fetchData() {
-      const rawData = await fetch("http://localhost:3500/article");
-      const data = await rawData.json();
+      const rawdata = await fetch("http://localhost:5193/articles");
+      const data = await rawdata.json();
       setArticles(data);
     }
     fetchData();
@@ -22,20 +22,17 @@ export default function HomePage() {
 
   return (
     <>
-      <header>
-        <h1>Catalogue de location d'outils</h1>
-        <button type="button" onClick={() => navigate("/blog")}>
-          Blog
-        </button>
-      </header>
+      <h1>Catalogue de location d'outils</h1>
 
-      <p>61 outils disponibles</p>
+      <p>61 outils dispinibles</p>
       <ul>
-        {articles.map((article) => (
-          <li key={article.id}>
-            <Link to={`/article/${article.id}`}>{article.name}</Link>
-          </li>
-        ))}
+        {articles.map((article) => {
+          return (
+            <li key={article.id}>
+              <Link to={`/blog/${article.id}`}>{article.name}</Link>
+            </li>
+          );
+        })}
       </ul>
     </>
   );
