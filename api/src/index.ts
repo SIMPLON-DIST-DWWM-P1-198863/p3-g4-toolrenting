@@ -41,6 +41,29 @@ app.get("/article/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
+app.get("/blog", async (req, res) => {
+  const { rows } = await db.query("SELECT id, titre FROM blog;");
+  res.json(rows);
+});
+
+app.get("/blog/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "ID invalide" });
+  }
+
+  const { rows } = await db.query(
+    "SELECT id, titre, contenu, date_creation FROM blog WHERE id = $1;",
+    [id],
+  );
+
+  if (rows.length === 0) {
+    return res.status(404).json({ error: "Article introuvable" });
+  }
+
+  res.json(rows[0]);
+});
+
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
 });
