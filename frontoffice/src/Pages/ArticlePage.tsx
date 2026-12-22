@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
 type Article = {
   id: number;
@@ -15,11 +15,11 @@ type Article = {
 export default function ArticlePage() {
   const [article, setArticle] = useState<Article | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const { id: rawId } = useParams();
+  const { id: rawId } = useParams<{ id: string }>();
   const id = Number(rawId);
 
   useEffect(() => {
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!rawId || !Number.isInteger(id) || id <= 0) {
       setError("Identifiant d'article invalide.");
       setArticle(null);
       return;
@@ -31,46 +31,59 @@ export default function ArticlePage() {
       setError(null);
       setArticle(null);
 
-      const rawData = await fetch(`http://localhost:3500/catalogue/${id}`, {
-        signal: controller.signal,
-      });
+      try {
+        const rawData = await fetch(`http://localhost:3500/catalogue/${id}`, {
+          signal: controller.signal,
+        });
 
-      if (!rawData.ok) {
-        setError(
-          rawData.status === 404
-            ? "Article introuvable."
-            : "Impossible de charger l'article.",
-        );
-        return;
+        if (!rawData.ok) {
+          setError(
+            rawData.status === 404
+              ? "Article introuvable."
+              : "Impossible de charger l'article.",
+          );
+          return;
+        }
+
+        const data: Article = await rawData.json();
+        setArticle(data);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setError("Erreur réseau lors du chargement de l'article.");
+        }
       }
-
-      const data: Article = await rawData.json();
-      setArticle(data);
     }
 
     fetchData();
 
     return () => controller.abort();
-  }, [id]);
+  }, [id, rawId]);
+
+  if (error) {
+    return (
+      <section>
+        <Link to="/catalogue">Retour au catalogue</Link>
+        <p role="alert">{error}</p>
+      </section>
+    );
+  }
+
+  if (!article) {
+    return <p role="status">Chargement de l'article…</p>;
+  }
 
   return (
-    <>
-      {error ? (
-        <p>{error}</p>
-      ) : !article ? (
-        <p>Loading...</p>
-      ) : (
-        <article>
-          <h1>{article.name}</h1>
-          {article.photo_url && (
-            <img src={article.photo_url} alt={article.name} />
-          )}
-          <p>{article.description}</p>
-          <p>Prix par jour : {article.prix_jour} €</p>
-          <p>Caution : {article.caution} €</p>
-          <p>État : {article.etat}</p>
-        </article>
+    <article>
+      <Link to="/catalogue">Retour au catalogue</Link>
+      <h1>{article.name}</h1>
+      {article.photo_url && <img src={article.photo_url} alt={article.name} />}
+      <p>{article.description}</p>
+      <p>Prix par jour : {article.prix_jour} €</p>
+      <p>Caution : {article.caution} €</p>
+      <p>État : {article.etat}</p>
+      {article.penalite_de_retard != null && (
+        <p>Pénalité de retard : {article.penalite_de_retard} € / jour</p>
       )}
-    </>
+    </article>
   );
 }

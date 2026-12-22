@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router";
+import { Link, Navigate, Route, Routes } from "react-router";
 import HomePage from "./Pages/HomePage";
 import ArticlePage from "./Pages/ArticlePage";
 
@@ -9,15 +9,16 @@ function App() {
         <nav>
           <ul>
             <li>
-              <Link to="/">HomePage</Link>
+              <Link to="/catalogue">Catalogue</Link>
             </li>
           </ul>
         </nav>
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/blog/:rawId" element={<ArticlePage />} />
+          <Route path="/" element={<Navigate to="/catalogue" replace />} />
+          <Route path="/catalogue" element={<HomePage />} />
+          <Route path="/catalogue/:id" element={<ArticlePage />} />
         </Routes>
       </main>
     </>
