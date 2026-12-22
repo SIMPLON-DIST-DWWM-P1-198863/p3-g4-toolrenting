@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+import SearchBar from "../Components.tsx/SearchBar";
 
 type Article = {
   id: number;
@@ -46,6 +47,7 @@ export default function HomePage() {
   return (
     <>
       <h1>Catalogue de location d'outils</h1>
+      <SearchBar />
 
       <p>{articles.length} outils disponibles</p>
       <ul>

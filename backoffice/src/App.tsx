@@ -19,7 +19,6 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Blog />} />
-
           <Route path="/blog/:id" element={<ArticleBlog />} />
           <Route path="/edit-article/:id" element={<EditArticleBlog />} />
           <Route path="/create-article" element={<CreateArticleBlog />} />
