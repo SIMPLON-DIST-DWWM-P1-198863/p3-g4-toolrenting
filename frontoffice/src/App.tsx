@@ -1,8 +1,6 @@
 import { Link, Navigate, Route, Routes } from "react-router";
 import HomePage from "./Pages/HomePage";
 import ArticlePage from "./Pages/ArticlePage";
-import Blog from "./Pages/Blog";
-import ArticleBlog from "./Pages/ArticleBlog";
 
 function App() {
   return (
