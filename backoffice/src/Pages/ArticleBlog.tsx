@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import "./ArticleBlog.css";
 
 type BlogPost = {
   id: number;
@@ -11,12 +12,12 @@ type BlogPost = {
 export default function ArticleBlog() {
   const [blog, setBlog] = useState<BlogPost | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const { id: rawId } = useParams();
+  const { id: rawId } = useParams<{ id: string }>();
   const id = Number(rawId);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!rawId || !Number.isInteger(id) || id <= 0) {
       setError("Identifiant d'article invalide.");
       setBlog(null);
       return;
@@ -54,37 +55,67 @@ export default function ArticleBlog() {
     fetchData();
 
     return () => controller.abort();
-  }, [id]);
+  }, [id, rawId]);
 
   if (error) {
     return (
-      <article>
-        <button type="button" onClick={() => navigate("/")}>
+      <section className="article-page article-page--state">
+        <button
+          type="button"
+          className="article-back-btn"
+          onClick={() => navigate("/")}
+        >
           Retour au blog
         </button>
-        <p>{error}</p>
-      </article>
+        <p className="article-error" role="alert">
+          {error}
+        </p>
+      </section>
     );
   }
 
-  if (!blog) return <p>Loading...</p>;
+  if (!blog) {
+    return (
+      <section className="article-page article-page--state">
+        <p className="article-loading" role="status">
+          Chargement de l'article…
+        </p>
+      </section>
+    );
+  }
 
-  const formattedDate = blog.date_creation
-    ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(
-        new Date(blog.date_creation),
-      )
-    : null;
+  const parsedDate = blog.date_creation ? new Date(blog.date_creation) : null;
+  const formattedDate =
+    parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(
+          parsedDate,
+        )
+      : null;
 
   return (
-    <article>
-      <button type="button" onClick={() => navigate("/")}>
-        Retour au blog
-      </button>
-      <h1>{blog.titre}</h1>
-      {formattedDate && (
-        <time dateTime={blog.date_creation ?? undefined}>{formattedDate}</time>
-      )}
-      <p>{blog.contenu}</p>
+    <article className="article-page">
+      <header className="article-header">
+        <button
+          type="button"
+          className="article-back-btn"
+          onClick={() => navigate("/")}
+        >
+          Retour au blog
+        </button>
+        <h1 className="article-title">{blog.titre}</h1>
+        {formattedDate && (
+          <time
+            className="article-date"
+            dateTime={blog.date_creation ?? undefined}
+          >
+            {formattedDate}
+          </time>
+        )}
+      </header>
+
+      <div className="article-content">
+        <p>{blog.contenu}</p>
+      </div>
     </article>
   );
 }

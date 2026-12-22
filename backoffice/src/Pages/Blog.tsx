@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import "./Blog.css";
 
 type BlogItem = {
   id: number;
@@ -12,6 +13,7 @@ export default function Blog() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
   const navigate = useNavigate();
 
   async function loadBlogs(signal?: AbortSignal) {
@@ -76,14 +78,60 @@ export default function Blog() {
     }
   }
 
-  if (error) return <p role="alert">{error}</p>;
-  if (isLoading) return <p>Loading...</p>;
+  async function handleDeleteArticle(id: number) {
+    if (!window.confirm("Êtes-vous sûr de vouloir supprimer cet article ?")) {
+      return;
+    }
+
+    setError(null);
+    setDeletingId(id);
+
+    try {
+      const response = await fetch(`http://localhost:3500/blog/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        setError(body?.error ?? "Impossible de supprimer l'article.");
+        return;
+      }
+
+      setBlogs((prev) => prev.filter((item) => item.id !== id));
+    } catch {
+      setError("Erreur réseau lors de la suppression.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  if (error) {
+    return (
+      <section className="blog-page blog-page--state">
+        <p className="blog-error" role="alert">
+          {error}
+        </p>
+      </section>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <section className="blog-page blog-page--state">
+        <p className="blog-loading" role="status">
+          Chargement des articles…
+        </p>
+      </section>
+    );
+  }
 
   return (
-    <section>
-      <div>
+    <section className="blog-page">
+      <div className="blog-toolbar">
+        <h1 className="blog-title">Blog</h1>
         <button
           type="button"
+          className="blog-create-btn"
           disabled={isCreating}
           onClick={handleCreateArticle}
         >
@@ -91,19 +139,37 @@ export default function Blog() {
         </button>
       </div>
 
-      <ul>
-        {blogs.map((item) => (
-          <li key={item.id}>
-            <button
-              type="button"
-              onClick={() => navigate(`/edit-article/${item.id}`)}
-            >
-              Éditer 📝
-            </button>
-            <Link to={`/blog/${item.id}`}>{item.titre}</Link>
-          </li>
-        ))}
-      </ul>
+      {blogs.length === 0 ? (
+        <p className="blog-empty">Aucun article pour le moment.</p>
+      ) : (
+        <ul className="blog-list">
+          {blogs.map((item) => (
+            <li key={item.id} className="blog-item">
+              <Link className="blog-link" to={`/blog/${item.id}`}>
+                {item.titre}
+              </Link>
+              <div className="blog-actions">
+                <button
+                  type="button"
+                  className="blog-edit-btn"
+                  onClick={() => navigate(`/edit-article/${item.id}`)}
+                >
+                  Éditer 📝
+                </button>
+                <button
+                  type="button"
+                  className="blog-delete-btn"
+                  disabled={deletingId === item.id}
+                  onClick={() => handleDeleteArticle(item.id)}
+                  aria-label={`Supprimer ${item.titre}`}
+                >
+                  {deletingId === item.id ? "Suppression..." : "Supprimer"}
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

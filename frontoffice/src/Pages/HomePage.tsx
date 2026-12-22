@@ -9,30 +9,51 @@ type Article = {
 
 export default function HomePage() {
   const [articles, setArticles] = useState<Article[]>([]);
-  const navigate = useNavigate();
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchData() {
-      const rawData = await fetch("http://localhost:3500/catalogue");
-      const data = await rawData.json();
-      setArticles(data);
+      try {
+        const rawData = await fetch("http://localhost:3500/catalogue", {
+          signal: controller.signal,
+        });
+
+        if (!rawData.ok) {
+          setError("Impossible de charger le catalogue.");
+          return;
+        }
+
+        const data: Article[] = await rawData.json();
+        setArticles(data);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setError("Erreur réseau lors du chargement du catalogue.");
+        }
+      }
     }
+
     fetchData();
+
+    return () => controller.abort();
   }, []);
+
+  if (error) {
+    return <p role="alert">{error}</p>;
+  }
 
   return (
     <>
       <h1>Catalogue de location d'outils</h1>
 
-      <p>61 outils dispinibles</p>
+      <p>{articles.length} outils disponibles</p>
       <ul>
-        {articles.map((article) => {
-          return (
-            <li key={article.id}>
-              <Link to={`/blog/${article.id}`}>{article.name}</Link>
-            </li>
-          );
-        })}
+        {articles.map((article) => (
+          <li key={article.id}>
+            <Link to={`/catalogue/${article.id}`}>{article.name}</Link>
+          </li>
+        ))}
       </ul>
     </>
   );
