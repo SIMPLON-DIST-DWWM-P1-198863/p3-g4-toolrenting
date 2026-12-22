@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 type Article = {
   id: number;
@@ -9,6 +9,7 @@ type Article = {
 
 export default function HomePage() {
   const [articles, setArticles] = useState<Article[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchData() {
