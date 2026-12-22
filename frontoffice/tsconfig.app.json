@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src", "src/Pages/ArticleBlog.tsx", "src/Pages/Blog.tsx"]
 }
