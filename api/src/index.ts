@@ -27,7 +27,7 @@ const db = new Pool({
 app.get("/catalogue", async (_req, res) => {
   try {
     const { rows } = await db.query(
-      "SELECT id, name, prix_jour FROM article ORDER BY id;",
+      "SELECT id, name, prix_jour, id_categorie FROM article ORDER BY id;",
     );
     res.json(rows);
   } catch (err) {
