@@ -59,6 +59,25 @@ app.get("/catalogue/:id", async (req, res) => {
   }
 });
 
+app.post("/inscription", async (req, res) => {
+  const { pseudo, email, mot_de_passe, nom, prenom } = req.body;
+
+  if (!pseudo || !email || !mot_de_passe || !nom || !prenom) {
+    return res.status(400).json({ error: "Champs manquants" });
+  }
+
+  try {
+    const { rows } = await db.query(
+      "INSERT INTO utilisateur (pseudo, email, mot_de_passe, nom, prenom) VALUES ($1, $2, $3, $4, $5) RETURNING id, pseudo, nom, prenom;",
+      [pseudo, email, mot_de_passe, nom, prenom],
+    );
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error("POST /inscription error:", err);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
 });
