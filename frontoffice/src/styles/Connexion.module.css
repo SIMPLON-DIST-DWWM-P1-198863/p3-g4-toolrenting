@@ -1,0 +1,68 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #f7f8fa;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 30px;
+  background: white;
+  border: 2px solid #1d6fd6;
+  border-radius: 10px;
+}
+
+.card h1 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.card input {
+  padding: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+}
+
+.card input:focus {
+  outline: none;
+  border-color: #1d6fd6;
+}
+
+.forgot {
+  align-self: flex-end;
+  font-size: 14px;
+  color: #1d6fd6;
+}
+
+.submit {
+  padding: 12px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  background: #1d6fd6;
+  border: 2px solid #1d6fd6;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: white;
+  color: #1d6fd6;
+}
