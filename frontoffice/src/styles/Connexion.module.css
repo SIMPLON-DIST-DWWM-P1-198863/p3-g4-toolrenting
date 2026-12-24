@@ -2,8 +2,8 @@
   display: flex;
   justify-content: center;
   padding: 40px 20px;
-  background: #f7f8fa;
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  background: var(--palette-fond);
+  font-family: var(--palette-font-titre), var(--palette-font-texte);
 }
 
 .card {
@@ -14,7 +14,7 @@
   max-width: 480px;
   padding: 30px;
   background: white;
-  border: 2px solid #1d6fd6;
+  border: 2px solid var(--palette-bleu);
   border-radius: 10px;
 }
 
@@ -41,13 +41,13 @@
 
 .card input:focus {
   outline: none;
-  border-color: #1d6fd6;
+  border-color: var(--palette-bleu);
 }
 
 .forgot {
   align-self: flex-end;
   font-size: 14px;
-  color: #1d6fd6;
+  color: var(--palette-bleu);
 }
 
 .submit {
@@ -56,13 +56,13 @@
   font-size: 18px;
   font-weight: 600;
   color: white;
-  background: #1d6fd6;
-  border: 2px solid #1d6fd6;
+  background: var(--palette-bleu);
+  border: 2px solid var(--palette-bleu);
   border-radius: 6px;
   cursor: pointer;
 }
 
 .submit:hover {
   background: white;
-  color: #1d6fd6;
+  color: var(--palette-bleu);
 }

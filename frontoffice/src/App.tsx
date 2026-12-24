@@ -1,30 +1,26 @@
 import { Link, Navigate, Route, Routes } from "react-router";
+import "react-toastify/dist/ReactToastify.css";
 import HomePage from "./Pages/HomePage";
+import Blog from "./Pages/Blog";
 import ArticlePage from "./Pages/ArticlePage";
 import Header from "./Components/Header";
 import Inscription from "./Pages/Inscription";
 import Connexion from "./Pages/Connexion";
+import MesReservations from "./Pages/MesReservations";
 
 function App() {
   return (
     <>
       <Header />
-      <header>
-        <nav>
-          <ul>
-            <li>
-              <Link to="/catalogue">Catalogue</Link>
-            </li>
-          </ul>
-        </nav>
-      </header>
       <main>
         <Routes>
           <Route path="/" element={<Navigate to="/catalogue" replace />} />
           <Route path="/catalogue" element={<HomePage />} />
+          <Route path="/blog" element={<Blog />} />
           <Route path="/catalogue/:id" element={<ArticlePage />} />
           <Route path="/inscription" element={<Inscription />} />
           <Route path="/connexion" element={<Connexion />} />
+          <Route path="/mes-reservations" element={<MesReservations />} />
         </Routes>
       </main>
     </>

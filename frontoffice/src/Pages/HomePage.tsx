@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import SearchBar from "../Components.tsx/SearchBar";
+import SearchBar from "../Components/SearchBar";
 
 type Article = {
   id: number;

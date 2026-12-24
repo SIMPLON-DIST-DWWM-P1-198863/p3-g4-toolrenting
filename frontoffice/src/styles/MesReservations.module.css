@@ -1,0 +1,23 @@
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: var(--palette-font-texte);
+}
+
+.title {
+  font-family: var(--palette-font-titre);
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: var(--palette-vert);
+}
+
+.empty {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--palette-fond);
+  border: 1px solid var(--palette-vert);
+  border-radius: 12px;
+  color: var(--palette-vert);
+  font-size: 1.1rem;
+}
