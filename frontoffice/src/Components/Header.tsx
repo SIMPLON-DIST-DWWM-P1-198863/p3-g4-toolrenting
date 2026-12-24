@@ -23,7 +23,7 @@ const Header = () => {
           <Link to="/catalogue" onClick={() => setOpen(false)}>
             Catalogues
           </Link>
-          <Link to="/#Reservation" onClick={() => setOpen(false)}>
+          <Link to="/mes-reservations" onClick={() => setOpen(false)}>
             Mes Reservations<span className={styles.badge}>2</span>
           </Link>
 

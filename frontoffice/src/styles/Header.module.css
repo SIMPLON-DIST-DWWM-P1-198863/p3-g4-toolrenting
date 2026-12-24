@@ -1,6 +1,6 @@
 .header {
-  background: #f7f8fa;
-  border-bottom: 3px solid #1d6fd6;
+  background: var(--palette-fond);
+  border-bottom: 3px solid var(--palette-bleu);
 }
 
 .nav {
@@ -22,7 +22,7 @@
   justify-content: center;
   gap: 20px;
 
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: var(--palette-font-titre), var(--palette-font-texte);
 }
 
 .links a,
@@ -35,8 +35,8 @@
   font-weight: 600;
   color: white;
   text-decoration: none;
-  background-color: #1d6fd6;
-  border: 2px solid #1d6fd6;
+  background-color: var(--palette-bleu);
+  border: 2px solid var(--palette-bleu);
   border-radius: 6px;
   cursor: pointer;
 }
@@ -45,7 +45,7 @@
 .action a:hover,
 .profile:hover {
   background-color: white;
-  color: #1d6fd6;
+  color: var(--palette-bleu);
 }
 
 .action {
@@ -89,7 +89,7 @@
     left: 0;
     right: 0;
     padding: 20px;
-    background: #f7f8fa;
+    background: var(--palette-fond);
     z-index: 1000;
   }
 

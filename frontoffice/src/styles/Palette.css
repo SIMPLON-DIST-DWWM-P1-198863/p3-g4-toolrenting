@@ -1,0 +1,11 @@
+:root {
+  --palette-vert: #1f7a54;
+  --palette-bleu: #1d6fd6;
+  --palette-fond: #f7f8fa;
+  --palette-orange: #d97706;
+  --palette-rouge: #c92a42;
+
+  --palette-font-titre: "Plus Jakarta Sans", sans-serif;
+  --palette-font-texte: "Inter", sans-serif;
+  --palette-font-mono: "JetBrains Mono", monospace;
+}
