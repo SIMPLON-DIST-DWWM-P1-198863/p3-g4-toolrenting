@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import SearchBar from "../Components.tsx/SearchBar";
+import SearchBar from "../Components/SearchBar";
 import Filtre from "../Components.tsx/Filtre";
+import styles from "../styles/HomePage.module.css";
 
 type Article = {
   id: number;
@@ -47,6 +48,10 @@ export default function HomePage() {
 
   return (
     <>
+      <p>
+        Le bon matériel, au bon moment. Louez en ligne vos équipements de
+        jardinage, de bricolage et de sport, aux dates qui vous conviennent!
+      </p>
       <h2>Catalogue de location d'outils</h2>
       <SearchBar />
       <Filtre />

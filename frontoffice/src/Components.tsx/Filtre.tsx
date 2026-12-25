@@ -8,6 +8,8 @@ type Article = {
   name: string;
   prix_jour: number;
   id_categorie: number;
+  photo_url?: string | null;
+  description?: string | null;
 };
 
 const categories = [
