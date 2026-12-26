@@ -5,7 +5,7 @@ type BlogPost = {
   id: number;
   titre: string;
   contenu: string;
-  date_creation: Date;
+  date_creation: string;
 };
 
 export default function ArticleBlog() {
