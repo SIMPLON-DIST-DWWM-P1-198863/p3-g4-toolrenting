@@ -7,12 +7,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 20px 40px;
+  gap: 1.875rem;
+  padding: 1.25rem 2.5rem;
 }
 
 .Logo {
-  width: 140px;
+  width: 8.75rem;
   height: auto;
 }
 
@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 1.25rem;
 
   font-family: var(--palette-font-titre), var(--palette-font-texte);
 }
@@ -29,15 +29,15 @@
 .action a,
 .profile {
   display: inline-block;
-  padding: 10px 24px;
+  padding: 0.625rem 1.5rem;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   color: white;
   text-decoration: none;
   background-color: var(--palette-bleu);
   border: 2px solid var(--palette-bleu);
-  border-radius: 6px;
+  border-radius: 0.375rem;
   cursor: pointer;
 }
 
@@ -48,10 +48,20 @@
   color: var(--palette-bleu);
 }
 
+.action a {
+  background-color: var(--palette-vert);
+  border-color: var(--palette-vert);
+}
+
+.action a:hover {
+  background-color: white;
+  color: var(--palette-vert);
+}
+
 .action {
   display: flex;
-  gap: 15px;
-  margin-left: 20px;
+  gap: 0.9375rem;
+  margin-left: 1.25rem;
 }
 
 .burger {
@@ -62,19 +72,34 @@
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
+.badge {
+  display: inline-block;
+  min-width: 1.25rem;
+  margin-left: 0.5rem;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  color: white;
+  background-color: var(--palette-vert);
+  border: 1px solid white;
+  border-radius: 62.5rem;
+}
+
+@media (max-width: 600px) {
   .nav {
     position: relative;
-    padding: 15px 20px;
+    padding: 0.9375rem 1.25rem;
   }
 
   .Logo {
-    width: 120px;
+    width: 7.5rem;
   }
 
   .burger {
     display: block;
-    font-size: 28px;
+    font-size: 1.75rem;
     color: #222;
     z-index: 1001;
   }
@@ -83,12 +108,12 @@
     display: none;
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 0.75rem;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    padding: 20px;
+    padding: 1.25rem;
     background: var(--palette-fond);
     z-index: 1000;
   }

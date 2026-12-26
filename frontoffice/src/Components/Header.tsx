@@ -35,8 +35,12 @@ const Header = () => {
               </button>
             ) : (
               <>
-                <Link to="/connexion">Connexion</Link>
-                <Link to="/inscription">Inscription</Link>
+                <Link to="/connexion" onClick={() => setOpen(false)}>
+                  Connexion
+                </Link>
+                <Link to="/inscription" onClick={() => setOpen(false)}>
+                  Inscription
+                </Link>
               </>
             )}
           </div>
