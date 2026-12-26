@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
+import { addReservation } from "../utils/reservationsStorage";
 
 type Article = {
   id: number;
@@ -15,7 +16,11 @@ type Article = {
 export default function ArticlePage() {
   const [article, setArticle] = useState<Article | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [jours, setJours] = useState(1);
+  const [reservedMessage, setReservedMessage] = useState<string | null>(null);
+
   const { id: rawId } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const id = Number(rawId);
 
   useEffect(() => {
@@ -59,6 +64,23 @@ export default function ArticlePage() {
     return () => controller.abort();
   }, [id, rawId]);
 
+  function handleReserve() {
+    if (!article) return;
+
+    const nbJours = Math.max(1, Number(jours) || 1);
+    addReservation({
+      id: article.id,
+      name: article.name,
+      prix_jour: Number(article.prix_jour),
+      photo_url: article.photo_url,
+      caution: Number(article.caution),
+      jours: nbJours,
+    });
+
+    setReservedMessage("Article ajouté à vos réservations.");
+    navigate("/reservations");
+  }
+
   if (error) {
     return (
       <section>
@@ -84,6 +106,22 @@ export default function ArticlePage() {
       {article.penalite_de_retard != null && (
         <p>Pénalité de retard : {article.penalite_de_retard} € / jour</p>
       )}
+
+      <div>
+        <label htmlFor="jours-location">Nombre de jours :</label>
+        <input
+          id="jours-location"
+          type="number"
+          min={1}
+          value={jours}
+          onChange={(e) => setJours(Math.max(1, Number(e.target.value) || 1))}
+        />
+        <button type="button" onClick={handleReserve}>
+          Réserver
+        </button>
+      </div>
+
+      {reservedMessage && <p role="status">{reservedMessage}</p>}
     </article>
   );
 }
