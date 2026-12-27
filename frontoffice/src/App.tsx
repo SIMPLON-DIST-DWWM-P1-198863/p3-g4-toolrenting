@@ -1,5 +1,4 @@
-import { Link, Navigate, Route, Routes } from "react-router";
-import "react-toastify/dist/ReactToastify.css";
+import { Navigate, Route, Routes } from "react-router";
 import HomePage from "./Pages/HomePage";
 import Blog from "./Pages/Blog";
 import ArticlePage from "./Pages/ArticlePage";
@@ -21,6 +20,7 @@ function App() {
           <Route path="/inscription" element={<Inscription />} />
           <Route path="/connexion" element={<Connexion />} />
           <Route path="/mes-reservations" element={<MesReservations />} />
+          <Route path="/reservations" element={<MesReservations />} />
         </Routes>
       </main>
     </>
