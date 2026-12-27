@@ -1,13 +1,7 @@
 import { useEffect, useState } from "react";
-<<<<<<< HEAD
-
-import SearchBar from "../Components/SearchBar";
-import Filtre from "../Components.tsx/Filtre";
-=======
 import { Link } from "react-router";
 import SearchBar from "../Components/SearchBar";
 import Filtre from "../Components/Filtre";
->>>>>>> e846f08ba9004b1e29457b842af30878785b7673
 
 type Article = {
   id: number;
