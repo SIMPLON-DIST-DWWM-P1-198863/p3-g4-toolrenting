@@ -1,0 +1,83 @@
+.layout {
+  display: grid;
+  grid-template-columns: 17.5rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.filtres {
+  padding: 1.25rem;
+  background: white;
+  border: 0.0625rem solid #dfe3e8;
+  border-radius: 0.75rem;
+  accent-color: var(--palette-bleu);
+}
+
+.sousTitre {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--palette-vert);
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.choix {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.prix input {
+  width: 100%;
+}
+
+.titre {
+  margin: 0 0 1rem;
+  color: var(--palette-vert);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.75rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  padding: 1rem;
+  background: white;
+  border: 0.0625rem solid #dfe3e8;
+  border-radius: 0.75rem;
+}
+
+.etiquette {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--palette-bleu);
+}
+
+.nom {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.prixCarte {
+  margin: 0;
+  font-weight: 700;
+  color: var(--palette-vert);
+}
+
+@media (max-width: 600px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
