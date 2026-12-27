@@ -1,63 +1,23 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router";
 import SearchBar from "../Components/SearchBar";
 import Filtre from "../Components/Filtre";
-
-type Article = {
-  id: number;
-  name: string;
-  prix_jour: number;
-};
+import styles from "../styles/HomePage.module.css";
 
 export default function HomePage() {
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchData() {
-      try {
-        const rawData = await fetch("http://localhost:3500/catalogue", {
-          signal: controller.signal,
-        });
-
-        if (!rawData.ok) {
-          setError("Impossible de charger le catalogue.");
-          return;
-        }
-
-        const data: Article[] = await rawData.json();
-        setArticles(data);
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          setError("Erreur réseau lors du chargement du catalogue.");
-        }
-      }
-    }
-
-    fetchData();
-
-    return () => controller.abort();
-  }, []);
-
-  if (error) {
-    return <p role="alert">{error}</p>;
-  }
-
   return (
-    <>
-      <h2>Catalogue de location d'outils</h2>
-      <SearchBar />
+    <div className={styles.page}>
+      <div className={styles.hero}>
+        <h2 className={styles.slogan}>Le bon matériel, au bon moment.</h2>
+        <p>
+          Louez en ligne vos équipements de jardinage, de bricolage et de sport,
+          aux dates qui vous conviennent !
+        </p>
+      </div>
+
+      <div className={styles.recherche}>
+        <SearchBar />
+      </div>
+
       <Filtre />
-      <ul>
-        {articles.map((article) => (
-          <li key={article.id}>
-            <Link to={`/catalogue/${article.id}`}>{article.name}</Link>{" "}
-            {article.prix_jour} € par jour
-          </li>
-        ))}
-      </ul>
-    </>
+    </div>
   );
 }

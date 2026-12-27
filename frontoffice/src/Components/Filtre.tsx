@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import type { Article } from "../types/Article";
+import styles from "../styles/Filtre.module.css";
 
 const API_URL = "http://localhost:3500/catalogue";
-
-type Article = {
-  id: number;
-  name: string;
-  prix_jour: number;
-  id_categorie: number;
-};
 
 const categories = [
   { id: 0, nom: "Tout voir" },
@@ -29,7 +24,6 @@ export default function Filtre() {
     async function fetchData() {
       try {
         const rawData = await fetch(API_URL);
-        if (!rawData.ok) throw new Error("Erreur " + rawData.status);
         const cleanData = (await rawData.json()) as Article[];
         setArticles(cleanData);
       } catch {
@@ -47,16 +41,16 @@ export default function Filtre() {
   });
 
   if (erreur) {
-    return <p role="alert">{erreur}</p>;
+    return <p className={styles.erreur}>{erreur}</p>;
   }
 
   return (
-    <>
-      <section>
-        <fieldset>
-          <legend>Catégories :</legend>
+    <div className={styles.layout}>
+      <div className={styles.filtres}>
+        <h3 className={styles.sousTitre}>Catégories</h3>
+        <div className={styles.liste}>
           {categories.map((categorie) => (
-            <label key={categorie.id}>
+            <label key={categorie.id} className={styles.choix}>
               <input
                 type="radio"
                 name="categorie"
@@ -66,38 +60,48 @@ export default function Filtre() {
               {categorie.nom}
             </label>
           ))}
-        </fieldset>
+        </div>
 
-        <div>
-          <label htmlFor="prix">Prix par jour :</label>
+        <div className={styles.prix}>
+          <label htmlFor="prix" className={styles.sousTitre}>
+            Prix max : {prixMax} €
+          </label>
           <input
             type="range"
             id="prix"
-            name="prix"
             min="0"
             max="50"
-            step="1"
             value={prixMax}
             onChange={(e) => setPrixMax(Number(e.target.value))}
           />
-          <p>Entre 0 € et {prixMax} €</p>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <p>{resultats.length} outil(s) trouvé(s)</p>
-        {resultats.length === 0 && (
-          <p>Aucun outil ne correspond à ces filtres.</p>
-        )}
-        <ul>
-          {resultats.map((article) => (
-            <li key={article.id}>
-              <Link to={`/catalogue/${article.id}`}>{article.name}</Link> :{" "}
-              {article.prix_jour} € / jour
-            </li>
-          ))}
+      <div>
+        <h2 className={styles.titre}>
+          {resultats.length} article(s) disponible(s)
+        </h2>
+
+        <ul className={styles.grille}>
+          {resultats.map((article) => {
+            const categorie = categories.find(
+              (c) => c.id === article.id_categorie,
+            );
+
+            return (
+              <li key={article.id} className={styles.carte}>
+                <p className={styles.etiquette}>{categorie?.nom}</p>
+                <Link to={`/catalogue/${article.id}`} className={styles.nom}>
+                  {article.name}
+                </Link>
+                <p className={styles.prixCarte}>
+                  {Number(article.prix_jour)} € / jour
+                </p>
+              </li>
+            );
+          })}
         </ul>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

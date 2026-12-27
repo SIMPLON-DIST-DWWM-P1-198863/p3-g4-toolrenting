@@ -40,14 +40,11 @@ function SearchBar() {
         placeholder="Rechercher un outil"
         value={recherche}
         onChange={(e) => setRecherche(e.target.value)}
-      />
-
+      />{" "}
       {erreur && <p role="alert">{erreur}</p>}
-
       {terme !== "" && resultats.length === 0 && !erreur && (
         <p>Aucun outil ne correspond à « {recherche} ».</p>
       )}
-
       <ul>
         {resultats.map((article) => (
           <li key={article.id}>

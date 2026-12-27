@@ -1,0 +1,65 @@
+.page {
+  max-width: 80%;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+  color: white;
+  background: var(--palette-vert);
+  border-radius: 0.75rem;
+}
+
+.slogan {
+  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+}
+
+.recherche {
+  max-width: 50%;
+  margin: 0 auto 1.5rem;
+}
+.recherche input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 0.125rem solid var(--palette-bleu);
+  border-radius: 0.75rem;
+}
+
+.recherche ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+}
+
+.recherche li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 0.0625rem solid #dfe3e8;
+}
+
+.recherche a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .page {
+    max-width: 100%;
+    padding: 1rem;
+  }
+
+  .slogan {
+    font-size: 1.5rem;
+  }
+  .recherche {
+    max-width: 100%;
+  }
+}
