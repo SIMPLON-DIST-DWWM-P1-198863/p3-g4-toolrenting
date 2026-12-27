@@ -15,6 +15,14 @@ const Header = () => {
           <img src="/logo.png" alt="LocaClick" className={styles.Logo} />
         </Link>
 
+        <a
+          href="http://localhost:5174/"
+          className={styles.blogLink}
+          onClick={() => setOpen(false)}
+        >
+          Blog
+        </a>
+
         <button className={styles.burger} onClick={() => setOpen(!open)}>
           {open ? "x" : "☰"}
         </button>
