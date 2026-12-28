@@ -16,7 +16,7 @@ const Header = () => {
         </Link>
 
         <a
-          href="http://localhost:5174/"
+          href="http://localhost:5173/"
           className={styles.blogLink}
           onClick={() => setOpen(false)}
         >

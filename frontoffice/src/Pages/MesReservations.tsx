@@ -38,7 +38,9 @@ export default function MesReservations() {
       {reservations.length === 0 ? (
         <p className={styles.empty}>
           Vous n&apos;avez aucune réservation pour le moment.{" "}
-          <Link to="/catalogue">Parcourir le catalogue</Link>
+          <Link to="/catalogue" className={styles.emptyLink}>
+            Parcourir le catalogue
+          </Link>
         </p>
       ) : (
         <>
@@ -55,7 +57,11 @@ export default function MesReservations() {
                     </p>
                     <small>Caution : {item.caution} €</small>
                   </div>
-                  <button type="button" onClick={() => handleRemove(item.id)}>
+                  <button
+                    type="button"
+                    className={styles.removeBtn}
+                    onClick={() => handleRemove(item.id)}
+                  >
                     Retirer
                   </button>
                 </li>
@@ -66,7 +72,11 @@ export default function MesReservations() {
           <div className={styles.summary}>
             <p>Total location : {totalLocation.toFixed(2)} €</p>
             <p>Total cautions : {totalCaution.toFixed(2)} €</p>
-            <button type="button" onClick={handleClear}>
+            <button
+              type="button"
+              className={styles.clearBtn}
+              onClick={handleClear}
+            >
               Vider la liste
             </button>
           </div>

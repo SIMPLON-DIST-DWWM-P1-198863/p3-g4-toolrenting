@@ -70,6 +70,16 @@
   color: var(--palette-bleu);
 }
 
+.succes {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+  background: var(--palette-vert);
+  border-radius: 0.375rem;
+}
+
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;

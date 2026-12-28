@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "../styles/Inscription.module.css";
 
 const Inscription = () => {
+  const [succes, setSucces] = useState(false);
   const [form, setForm] = useState({
     pseudo: "",
     motDePasse: "",
@@ -14,14 +15,34 @@ const Inscription = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(form);
+
+    try {
+      const res = await fetch("http://localhost:3500/inscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pseudo: form.pseudo,
+          email: form.email,
+          mot_de_passe: form.motDePasse,
+          nom: form.nom,
+          prenom: form.prenom,
+        }),
+      });
+
+      if (res.ok) {
+        setSucces(true);
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
     <main className={styles.page}>
       <form className={styles.card} onSubmit={handleSubmit}>
+        {succes && <p className={styles.succes}>Compte créé avec succès</p>}
         <h1>Créer un compte</h1>
 
         <div className={styles.grid}>
