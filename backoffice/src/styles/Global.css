@@ -1,0 +1,17 @@
+@import "./Palette.css";
+
+body {
+  font-family: var(--palette-font-texte);
+  background-color: var(--palette-fond);
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--palette-font-titre);
+}
+
+a {
+  color: inherit;
+}

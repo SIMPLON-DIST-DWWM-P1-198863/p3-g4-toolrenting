@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import "./ArticleBlog.css";
+import "../styles/ArticleBlog.css";
 
 type BlogPost = {
   id: number;

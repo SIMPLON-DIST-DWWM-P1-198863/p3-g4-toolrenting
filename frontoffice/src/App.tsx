@@ -20,7 +20,6 @@ function App() {
           <Route path="/inscription" element={<Inscription />} />
           <Route path="/connexion" element={<Connexion />} />
           <Route path="/mes-reservations" element={<MesReservations />} />
-          <Route path="/reservations" element={<MesReservations />} />
         </Routes>
       </main>
     </>
