@@ -27,7 +27,7 @@
   width: 100%;
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  border: 0.125rem solid var(--palette-bleu);
+  border: 0.15rem solid var(--palette-bleu);
   border-radius: 0.75rem;
 }
 
@@ -42,7 +42,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  border-bottom: 0.0625rem solid #dfe3e8;
+  border-bottom: 0.1rem solid #dfe3e8;
 }
 
 .recherche a {

@@ -90,13 +90,25 @@ export default function Filtre() {
 
             return (
               <li key={article.id} className={styles.carte}>
-                <p className={styles.etiquette}>{categorie?.nom}</p>
-                <Link to={`/catalogue/${article.id}`} className={styles.nom}>
-                  {article.name}
-                </Link>
-                <p className={styles.prixCarte}>
-                  {Number(article.prix_jour)} € / jour
-                </p>
+                <div>
+                  <p className={styles.etiquette}>{categorie?.nom}</p>
+                  <Link to={`/catalogue/${article.id}`} className={styles.nom}>
+                    {article.name}
+                  </Link>
+                  <p className={styles.prixCarte}>
+                    {Number(article.prix_jour)} € / jour
+                  </p>
+                </div>
+
+                <div className={styles.photo}>
+                  {article.photo_url && (
+                    <img
+                      src={article.photo_url}
+                      alt={article.name}
+                      className={styles.image}
+                    />
+                  )}
+                </div>
               </li>
             );
           })}
