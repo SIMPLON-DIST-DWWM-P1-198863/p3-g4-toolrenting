@@ -7,15 +7,6 @@ import CreateArticleBlog from "./Pages/CreateArticleBlog";
 function App() {
   return (
     <>
-      <header>
-        <nav>
-          <ul>
-            <li>
-              <Link to="/blog">Blog</Link>
-            </li>
-          </ul>
-        </nav>
-      </header>
       <main>
         <Routes>
           <Route path="/" element={<Blog />} />

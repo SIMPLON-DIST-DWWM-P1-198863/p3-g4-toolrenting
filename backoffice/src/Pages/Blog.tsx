@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import "./Blog.css";
+import "../styles/Blog.css";
 
 type BlogItem = {
   id: number;
@@ -128,6 +128,9 @@ export default function Blog() {
   return (
     <section className="blog-page">
       <div className="blog-toolbar">
+        <a href="http://localhost:5173/catalogue" className="blog-back-btn">
+          ← Retour au catalogue
+        </a>
         <h1 className="blog-title">Blog</h1>
         <button
           type="button"

@@ -68,7 +68,7 @@ app.post("/inscription", async (req, res) => {
 
   try {
     const { rows } = await db.query(
-      "INSERT INTO utilisateur (pseudo, email, mot_de_passe, nom, prenom) VALUES ($1, $2, $3, $4, $5) RETURNING id, pseudo, nom, prenom;",
+      "INSERT INTO utilisateur (pseudo, email, mot_de_passe, nom, prenom, date_creation) VALUES ($1, $2, $3, $4, $5, NOW()) RETURNING id, pseudo, nom, prenom;",
       [pseudo, email, mot_de_passe, nom, prenom],
     );
     res.status(201).json(rows[0]);
