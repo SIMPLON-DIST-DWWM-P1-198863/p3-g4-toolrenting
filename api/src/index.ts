@@ -44,7 +44,7 @@ app.get("/catalogue/:id", async (req, res) => {
 
   try {
     const { rows } = await db.query(
-      "SELECT id, name, prix_jour, photo_url, description, etat, caution, penalite_de_retard FROM article WHERE id = $1;",
+      "SELECT id, name, prix_jour, photo_url, description, etat, caution, penalite_de_retard, note, avis_client FROM article WHERE id = $1;",
       [id],
     );
 

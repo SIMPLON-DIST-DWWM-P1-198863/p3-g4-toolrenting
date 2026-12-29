@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { addReservation } from "../utils/reservationsStorage";
+import styles from "../styles/ArticlePage.module.css";
 
 type Article = {
   id: number;
@@ -11,6 +12,9 @@ type Article = {
   etat: string;
   caution: number;
   penalite_de_retard?: number | null;
+  note?: number | null;
+  categorie_nom?: string | null;
+  avis_client: string;
 };
 
 export default function ArticlePage() {
@@ -83,45 +87,135 @@ export default function ArticlePage() {
 
   if (error) {
     return (
-      <section>
-        <Link to="/catalogue">Retour au catalogue</Link>
-        <p role="alert">{error}</p>
+      <section className={styles.statePage}>
+        <Link to="/catalogue" className={styles.backLink}>
+          ← Retour au catalogue
+        </Link>
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
       </section>
     );
   }
 
   if (!article) {
-    return <p role="status">Chargement de l'article…</p>;
+    return (
+      <p className={styles.loading} role="status">
+        Chargement de l'article…
+      </p>
+    );
   }
 
   return (
-    <article>
-      <Link to="/catalogue">Retour au catalogue</Link>
-      <h1>{article.name}</h1>
-      {article.photo_url && <img src={article.photo_url} alt={article.name} />}
-      <p>{article.description}</p>
-      <p>Prix par jour : {article.prix_jour} €</p>
-      <p>Caution : {article.caution} €</p>
-      <p>État : {article.etat}</p>
-      {article.penalite_de_retard != null && (
-        <p>Pénalité de retard : {article.penalite_de_retard} € / jour</p>
-      )}
+    <article className={styles.page}>
+      <Link to="/catalogue" className={styles.backLink}>
+        ← Retour au catalogue
+      </Link>
 
-      <div>
-        <label htmlFor="jours-location">Nombre de jours :</label>
-        <input
-          id="jours-location"
-          type="number"
-          min={1}
-          value={jours}
-          onChange={(e) => setJours(Math.max(1, Number(e.target.value) || 1))}
-        />
-        <button type="button" onClick={handleReserve}>
-          Réserver
-        </button>
+      <div className={styles.media}>
+        {article.photo_url ? (
+          <img
+            src={article.photo_url}
+            alt={article.name}
+            className={styles.image}
+          />
+        ) : (
+          <div className={styles.photoPlaceholder}>
+            <span className={styles.photoBadge}>Photo catalogue</span>
+          </div>
+        )}
       </div>
 
-      {reservedMessage && <p role="status">{reservedMessage}</p>}
+      <div className={styles.metaBar}>
+        <div className={styles.metaBarLeft}>
+          <span className={styles.pill}>N° {article.id}</span>
+          {article.categorie_nom && (
+            <span className={styles.pill}>{article.categorie_nom}</span>
+          )}
+        </div>
+        <span className={styles.ratingPill}>
+          {article.note != null
+            ? `${Number(article.note).toFixed(1).replace(".", ",")} / 5`
+            : "— / 5"}
+        </span>
+      </div>
+
+      <h1 className={styles.title}>{article.name}</h1>
+
+      <section className={styles.descriptionBox} aria-label="Description">
+        <h2 className={styles.sectionLabel}>Description</h2>
+        <p className={styles.description}>{article.description}</p>
+      </section>
+
+      <dl className={styles.meta}>
+        <div className={styles.metaRow}>
+          <dt className={styles.metaLabel}>État général</dt>
+          <dd className={styles.metaValue}>{article.etat}</dd>
+        </div>
+        <div className={styles.metaRow}>
+          <dt className={styles.metaLabel}>Caution requise</dt>
+          <dd className={styles.metaValue}>{article.caution} €</dd>
+        </div>
+        <div className={styles.metaRow}>
+          <dt className={styles.metaLabel}>Pénalité de retard</dt>
+          <dd className={styles.metaValue}>
+            {article.penalite_de_retard != null
+              ? `${article.penalite_de_retard} € / jour`
+              : "—"}
+          </dd>
+        </div>
+        <div className={styles.metaRow}>
+          <dt className={styles.metaLabel}>Montant location par jour</dt>
+          <dd className={styles.metaValue}>
+            {article.prix_jour != null ? `${article.prix_jour} € / jour` : "—"}
+          </dd>
+        </div>
+      </dl>
+
+      <section className={styles.reviewsSection} aria-label="Avis clients">
+        <h2 className={styles.reviewsTitle}>Avis clients</h2>
+        <div className={styles.reviewsBox}>
+          {article.avis_client?.trim() ? (
+            <p className={styles.reviewText}>
+              « {article.avis_client.trim()} »
+            </p>
+          ) : (
+            <p className={styles.reviewEmpty}>
+              Aucun avis client pour le moment.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className={styles.reservationSection} aria-label="Réservation">
+        <h2 className={styles.reservationTitle}>Réservation</h2>
+        <div className={styles.bookingBox}>
+          <label htmlFor="jours-location" className={styles.label}>
+            Nombre de jours :
+          </label>
+          <input
+            id="jours-location"
+            className={styles.input}
+            type="number"
+            min={1}
+            value={jours}
+            onChange={(e) => setJours(Math.max(1, Number(e.target.value) || 1))}
+          />
+          <button
+            type="button"
+            className={styles.reserveBtn}
+            onClick={handleReserve}
+          >
+            Réserver
+          </button>
+        </div>
+      </section>
+
+      {reservedMessage && (
+        <p className={styles.reservedMessage} role="status">
+          {reservedMessage}
+        </p>
+      )}
     </article>
   );
 }
